@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Digital Guardrails: A Safety Checkup for Girls and Parents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF5; --surface:#FFFFFF; --surface2:#FFF4E6; --surface3:#F7EEF8;
+  --ink:#2B1E2E; --muted:#6B5A6E; --line:#EADDD8;
+  --plum:#5B2A5E; --plum2:#7A3B7E; --plum-ink:#FFFFFF;
+  --gold:#9A6B14; --gold-bg:#FFF0C9;
+  --teal:#1E6B5A; --teal-bg:#E2F2EC;
+  --rose:#9E2B3F; --rose-bg:#FDECEF;
+  --radius:18px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1C1520; --surface:#2A2130; --surface2:#33262F; --surface3:#2E2338;
+    --ink:#F7EFEA; --muted:#CBBBCB; --line:#46384A;
+    --plum:#D9A8E0; --plum2:#E5BEEE; --plum-ink:#2B1E2E;
+    --gold:#E8C46A; --gold-bg:#3D331F;
+    --teal:#7ED3B8; --teal-bg:#1E3A33;
+    --rose:#FF9AA8; --rose-bg:#3E232A;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;font-size:17px}
+a{color:var(--plum);font-weight:700}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);letter-spacing:-.01em}
+h3{font-size:1.25rem}
+p{margin:.6em 0}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 110px}
+.hero{padding:28px 0 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface3);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+.verse{margin:18px 0;padding:18px;border-left:4px solid var(--gold);background:var(--surface);border-radius:0 14px 14px 0;font-family:"Newsreader",Georgia,serif;font-size:1.15rem}
+.verse small{display:block;font-family:"Nunito Sans",sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:38em}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.meta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:700;font-size:.92rem}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:999px;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a strong{color:var(--plum);margin-right:6px}
+section{padding:30px 0 6px;scroll-margin-top:76px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.num{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--plum);color:var(--plum-ink);display:grid;place-items:center;font-weight:900;font-size:1.15rem}
+.sec-head p{color:var(--muted);margin-top:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h3{margin-bottom:4px}
+.app-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.use-toggle{display:inline-flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 14px;font-weight:800;min-height:44px;cursor:pointer}
+.use-toggle input{width:22px;height:22px;accent-color:var(--plum)}
+.checklist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.checklist li{margin:0}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;min-height:52px}
+.check input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--teal)}
+.check b{display:block}
+.check .path{display:block;color:var(--muted);font-size:.94rem;margin-top:3px}
+.check .path strong{color:var(--plum)}
+.badge{display:inline-block;font-size:.78rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold);vertical-align:middle}
+.flag{border-color:#EFCBD1}
+.tip{background:var(--teal-bg);border-radius:12px;padding:13px 14px;margin-top:12px;font-size:.96rem}
+.warn{background:var(--rose-bg);border-radius:12px;padding:14px;margin:14px 0}
+.goldbox{background:var(--gold-bg);border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}}
+label.field{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],input[type=date],input[type=url],select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input[type=file]{width:100%;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.btn{appearance:none;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:900;cursor:pointer;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--plum);color:var(--plum-ink)}
+.btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-teal{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn-teal{color:#10201B}}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg)}
+.entry img{max-width:100%;border-radius:10px;margin-top:10px}
+.entry small{color:var(--muted)}
+.script{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:14px 0;background:var(--surface)}
+.script-head{padding:16px 18px 6px}
+.bubble{margin:12px 18px;padding:14px 16px;border-radius:16px}
+.bubble.she{background:var(--surface3)}
+.bubble.parent{background:var(--teal-bg)}
+.bubble .who{font-size:.8rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.bubble p{margin:0;font-size:1.05rem}
+.nextstep{margin:0 18px 18px;padding:12px 14px;border-top:1px dashed var(--line);color:var(--muted)}
+.nextstep b{color:var(--ink)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:16px;font-weight:900;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details .inside{padding:0 16px 16px;color:var(--muted)}
+details .inside ol,details .inside ul{padding-left:20px}
+.score-wrap{display:grid;gap:18px;align-items:center}
+@media(min-width:700px){.score-wrap{grid-template-columns:210px 1fr}}
+.ring{width:190px;height:190px;margin:0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .pct b{font-family:"Newsreader",serif;font-size:2.6rem;line-height:1;display:block}
+.ring .pct span{font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fixlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.fixlist li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fixlist li::before{content:"○  ";font-weight:900;color:var(--rose)}
+.done-note{background:var(--teal-bg);border-radius:12px;padding:14px;font-weight:700}
+.sticky-score{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--plum);color:var(--plum-ink);border-radius:999px;padding:10px 10px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.sticky-score a{background:#fff;color:#3A1E3E;text-decoration:none;border-radius:999px;padding:11px 16px;font-weight:900;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:760px){.sticky-score{left:auto;right:22px;width:360px}}
+.footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.kicker{font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:.8rem;color:var(--plum)}
+.steps3{display:grid;gap:10px}
+@media(min-width:700px){.steps3{grid-template-columns:1fr 1fr 1fr}}
+.stepbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.stepbox b.num2{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold-bg);color:var(--gold);margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Real Voice &nbsp;•&nbsp; For girls 10 to 14 and a parent, together</span>
+  <h1 style="margin-top:16px">Digital Guardrails</h1>
+  <p class="lede">A calm, step by step safety checkup you do side by side, phone in hand. Lock down her accounts, clear out what a stranger can see, and know exactly what to do and what to say if something goes wrong.</p>
+  <div class="verse">
+    “Above all else, guard your heart, for everything you do flows from it.”
+    <small>Proverbs 4:23</small>
+  </div>
+  <div class="meta">
+    <span>⏱ About 20 minutes</span>
+    <span>👩‍👧 Do it together, not alone</span>
+    <span>📱 Works on her phone</span>
+    <span>🔒 Nothing is sent anywhere</span>
+  </div>
+  <p style="color:var(--muted)">How to begin: sit together, open each app on her phone as you reach it, and tick each box only after you have changed the setting or checked it together. There is no rush and no test to pass. Anything left unticked simply becomes your list to finish later.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="#checkup">Start the checkup</a>
+    <a class="btn btn-secondary" href="#evidence">Something already happened? Go to the Evidence Kit</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#checkup"><strong>1</strong> Privacy Checkup</a>
+  <a href="#sweep"><strong>2</strong> Info Sweep</a>
+  <a href="#evidence"><strong>3</strong> Evidence Kit</a>
+  <a href="#takedown"><strong>4</strong> Takedown Steps</a>
+  <a href="#scripts"><strong>5</strong> Words to Say</a>
+  <a href="#score"><strong>6</strong> Your Score</a>
+</nav>
+
+<!-- 1 PRIVACY CHECKUP -->
+<section id="checkup">
+  <div class="sec-head"><div class="num">1</div><div><h2>Guided privacy checkup</h2><p>First, tap “I use this” for each app she uses. Only those apps count toward your score. Then work through each app together, following the exact taps shown.</p></div></div>
+
+  <!-- Instagram -->
+  <article class="card app-card" data-app="Instagram">
+    <div class="app-head"><div><h3>Instagram</h3><p style="color:var(--muted);margin:2px 0 0">Photos, reels, stories, and direct messages.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="Instagram"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Instagram" data-label="Instagram: account set to private"><span><b>Account is private</b><span class="path">Tap: <strong>Profile photo (bottom right) → ☰ Menu → Settings and privacy → Account privacy → turn on Private account</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Instagram" data-label="Instagram: messages limited to people she follows"><span><b>Only people she knows can message her</b><span class="path">Tap: <strong>☰ Menu → Settings and privacy → Messages and story replies → Message controls → set requests to people she follows, and turn off requests from everyone else</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Instagram" data-label="Instagram: story and post audience checked"><span><b>Stories and posts are not public</b><span class="path">Tap: <strong>Settings and privacy → Story → set story audience to Close Friends or followers only while the account is private</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Instagram" data-label="Instagram: location off"><span><b>Location is off</b><span class="path">On the phone: <strong>Settings → Instagram → Location → Never</strong>. In the app, do not add a location to posts or stories.</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- TikTok -->
+  <article class="card app-card" data-app="TikTok">
+    <div class="app-head"><div><h3>TikTok</h3><p style="color:var(--muted);margin:2px 0 0">Short videos, comments, and direct messages.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="TikTok"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="TikTok" data-label="TikTok: account set to private"><span><b>Account is private</b><span class="path">Tap: <strong>Profile → ☰ Menu → Settings and privacy → Privacy → turn on Private account</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="TikTok" data-label="TikTok: direct messages set to no one or friends only"><span><b>Direct messages are closed to strangers</b><span class="path">Tap: <strong>Settings and privacy → Privacy → Direct messages → No one, or Friends only</strong>. For accounts under 16, direct messages should stay off.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="TikTok" data-label="TikTok: comments, duets, and downloads limited"><span><b>Comments, duets, and downloads are limited</b><span class="path">Tap: <strong>Privacy → set Comments to Friends, Duet and Stitch to Only me or Friends, and Downloads to Off</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="TikTok" data-label="TikTok: location and suggested account off"><span><b>Location and “suggest my account” are off</b><span class="path">Tap: <strong>Privacy → turn off Suggest your account to others</strong>. On the phone: <strong>Settings → TikTok → Location → Never</strong></span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- Snapchat -->
+  <article class="card app-card" data-app="Snapchat">
+    <div class="app-head"><div><h3>Snapchat</h3><p style="color:var(--muted);margin:2px 0 0">Snaps, stories, and Snap Map location.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="Snapchat"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Snapchat" data-label="Snapchat: contact limited to friends"><span><b>Only friends can contact her</b><span class="path">Tap: <strong>Profile photo → ⚙ Settings → Who Can… → Contact Me → My Friends</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Snapchat" data-label="Snapchat: story set to friends only"><span><b>Story is friends only</b><span class="path">Tap: <strong>Settings → Who Can… → View My Story → My Friends</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Snapchat" data-label="Snapchat: Ghost Mode on for location"><span><b>Location is hidden: Ghost Mode is on</b> <span class="badge">Most important here</span><span class="path">Tap: <strong>Map → ⚙ Settings (top right) → turn on Ghost Mode → Until turned off</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Snapchat" data-label="Snapchat: Quick Add off"><span><b>Quick Add is off</b><span class="path">Tap: <strong>Settings → Who Can… → See Me in Quick Add → turn off</strong>, so strangers are not suggested her account</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- YouTube -->
+  <article class="card app-card" data-app="YouTube">
+    <div class="app-head"><div><h3>YouTube</h3><p style="color:var(--muted);margin:2px 0 0">Videos, comments, and her channel if she posts.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="YouTube"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="YouTube" data-label="YouTube: channel subscriptions and playlists kept private"><span><b>Subscriptions and playlists are private</b><span class="path">Tap: <strong>Profile photo → Settings → Privacy → turn on Keep all my subscriptions private and Keep all my saved playlists private</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="YouTube" data-label="YouTube: uploads set to private or unlisted by default"><span><b>If she posts, uploads start as private</b><span class="path">Tap: <strong>YouTube Studio → Settings → Upload defaults → Visibility → Private</strong>. Change a single video only after a parent has seen it.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="YouTube" data-label="YouTube: comments checked and Restricted Mode considered"><span><b>Comments are held and Restricted Mode is on for younger girls</b><span class="path">Tap: <strong>Settings → General → turn on Restricted Mode</strong>. In YouTube Studio, set comments to Hold potentially inappropriate comments for review.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="YouTube" data-label="YouTube: no personal details in channel name or About"><span><b>Channel name and About show no personal details</b><span class="path">Check together: no full name, no school, no town, and no location in the channel name, banner, or About text.</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- Discord -->
+  <article class="card app-card" data-app="Discord">
+    <div class="app-head"><div><h3>Discord</h3><p style="color:var(--muted);margin:2px 0 0">Servers, group chats, and direct messages.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="Discord"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Discord" data-label="Discord: server direct messages turned off"><span><b>Strangers in servers cannot message her directly</b><span class="path">Tap: <strong>Profile → ⚙ Settings → Privacy and Safety → turn off Allow direct messages from server members</strong>, and set Safe Direct Messaging to Keep me safe</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Discord" data-label="Discord: friend requests limited"><span><b>Friend requests are limited</b><span class="path">Tap: <strong>Settings → Friend Requests → turn off Everyone, and leave Friends of Friends and Server Members off unless a parent agrees</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Discord" data-label="Discord: servers reviewed together"><span><b>Every server she is in has been reviewed together</b><span class="path">Open the server list together. Leave any server with strangers, older teens or adults she does not know in real life, or content that makes her uneasy.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Discord" data-label="Discord: no personal details in profile"><span><b>Profile shows no personal details</b><span class="path">Check username, display name, and bio together: no full name, school, town, age reveal beyond what is needed, or photo that shows where she lives.</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- Roblox -->
+  <article class="card app-card" data-app="Roblox">
+    <div class="app-head"><div><h3>Roblox</h3><p style="color:var(--muted);margin:2px 0 0">Games, chat, and friend requests.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="Roblox"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Roblox" data-label="Roblox: account restrictions or parent controls on"><span><b>Account restrictions and parent controls are on</b><span class="path">Tap: <strong>Settings (gear) → Parental Controls → turn on Parent PIN and Account Restrictions, or set Allowed Experiences by age</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Roblox" data-label="Roblox: chat and messages set to friends only"><span><b>Chat and messages are friends only</b><span class="path">Tap: <strong>Settings → Privacy → Who can message me: Friends. Who can chat with me in app: Friends. Who can invite me to private servers: Friends</strong></span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Roblox" data-label="Roblox: friend list reviewed together"><span><b>Friend list has been reviewed together</b><span class="path">Open Friends together and remove anyone she does not know in real life. In Roblox, a “friend” should be a real life friend.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="Roblox" data-label="Roblox: display name and bio checked"><span><b>Display name and bio show no personal details</b><span class="path">Check together: no real full name, no school, no town, and no birthdate in the display name or About.</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- WhatsApp -->
+  <article class="card app-card" data-app="WhatsApp">
+    <div class="app-head"><div><h3>WhatsApp</h3><p style="color:var(--muted);margin:2px 0 0">Messages, groups, profile photo, and live location.</p></div>
+    <label class="use-toggle">I use this <input type="checkbox" class="use-app" data-app-name="WhatsApp"></label></div>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="WhatsApp" data-label="WhatsApp: profile, About, and Status set to My Contacts"><span><b>Profile photo, About, and Status are contacts only</b><span class="path">Tap: <strong>Settings → Privacy → set Profile Photo, About, and Status to My Contacts</strong>. Set Last Seen and Online to My Contacts or Nobody.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="WhatsApp" data-label="WhatsApp: groups set to My Contacts"><span><b>Only contacts can add her to groups</b><span class="path">Tap: <strong>Settings → Privacy → Groups → My Contacts</strong>, so strangers cannot add her to a group chat</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="WhatsApp" data-label="WhatsApp: live location not shared"><span><b>Live location is not being shared</b><span class="path">Tap: <strong>Settings → Privacy → Live Location</strong> and check it says she is not sharing with anyone. On the phone, set WhatsApp location to While Using or Never, as your family decides.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check" data-group="WhatsApp" data-label="WhatsApp: unknown numbers silenced and block path known"><span><b>Unknown callers are silenced and she knows how to block</b><span class="path">Tap: <strong>Settings → Privacy → Calls → turn on Silence Unknown Callers</strong>. To block: open the chat → tap the name → Block.</span></span></label></li>
+    </ul>
+  </article>
+
+  <div class="tip"><strong>A note on ages:</strong> Most of these apps set 13 as their minimum age in the United States. If she is under 13 and on an app, that is a family decision to talk through together today, and the private settings above matter even more.</div>
+</section>
+
+<!-- 2 SWEEP -->
+<section id="sweep">
+  <div class="sec-head"><div class="num">2</div><div><h2>Personal information sweep</h2><p>Now look at her accounts the way a stranger would. Open her profile while logged out, or ask: if someone who did not know her saw only this, what could they learn? Tick each box when a stranger can no longer see it.</p></div></div>
+
+  <div class="card">
+    <ul class="checklist" style="margin-top:0">
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: full name not public"><span><b>Full name is not public</b><span class="path">Use a first name only, a nickname, or initials in usernames and display names. Full name plus town is enough for a stranger to find a lot more.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: school not named or shown"><span><b>School is not named or shown</b><span class="path">Remove the school name from bios. Check photos for school uniforms, logos, team shirts, and signs outside the school.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: town and daily places not listed"><span><b>Town and daily places are not listed</b><span class="path">Remove town, neighborhood, church youth group name, dance studio, or team location from bios and posts. These tell a stranger where to find her and when.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: phone number and email removed from bios"><span><b>Phone number and email are out of every bio</b> <span class="badge">Fix first if present</span><span class="path">Check Instagram, TikTok, and any “contact” or link page. A phone number in a bio lets anyone call, text, or find her on other apps.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: location tags removed from photos"><span><b>Photos have no location tags</b><span class="path">Open recent posts together. Remove location stickers and place tags, especially home, school, and church. Turn off camera location for new photos in phone Settings.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: home details not visible in photos"><span><b>Photos do not show home details</b><span class="path">Look for house numbers, street signs, car license plates, mail with an address, and school pickup spots in the background of photos and videos.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: birthday and age details limited"><span><b>Birthday is not posted publicly</b><span class="path">Birthday posts, countdowns, and “turning 12 today” posts tell strangers her exact age. Celebrate with family and close friends instead of a public post.</span></span></label></li>
+      <li><label class="check"><input type="checkbox" class="score-check sweep-check" data-group="Sweep" data-label="Sweep: follower and friend lists reviewed"><span><b>Follower and friend lists have been reviewed together</b><span class="path">Scroll together. Remove and block any follower she does not know in real life, any account with no face or name she recognizes, and any adult she does not know.</span></span></label></li>
+    </ul>
+    <div class="warn"><strong>If you find a phone number, school, or live location showing:</strong> fix that one before you move on. Those three are the fastest way for a stranger to move from a screen to real life.</div>
+  </div>
+</section>
+
+<!-- 3 EVIDENCE KIT -->
+<section id="evidence">
+  <div class="sec-head"><div class="num">3</div><div><h2>Evidence kit</h2><p>If something bad happens, the first hour matters. This kit keeps what you need in one place: what it was, when it happened, where it happened, and what it said. Save first. Decide together next.</p></div></div>
+
+  <div class="steps3">
+    <div class="stepbox"><b class="num2">1</b><br><strong>Save, do not delete</strong><p style="color:var(--muted);margin:4px 0 0">Take a screenshot right away. Do not delete the message, photo, or account yet, even if she wants it gone. Deleting removes the proof.</p></div>
+    <div class="stepbox"><b class="num2">2</b><br><strong>Do not reply</strong><p style="color:var(--muted);margin:4px 0 0">Do not reply, do not argue, and do not send anything back to “prove” anything. Silence protects her. Blocking can wait until the screenshot is saved.</p></div>
+    <div class="stepbox"><b class="num2">3</b><br><strong>Tell and record</strong><p style="color:var(--muted);margin:4px 0 0">Tell a parent or trusted adult the same day, then fill in one entry below for each thing that happened.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Add one entry</h3>
+    <p style="color:var(--muted)">One entry per message, image, or contact. Be plain and factual: what happened, in her own words, is enough. You can attach the screenshot here so it stays with the entry, and download the whole kit to keep it.</p>
+
+    <label class="field" for="evType">What happened?</label>
+    <select id="evType">
+      <option>Fake or edited image of me</option>
+      <option>Harassing or cruel message</option>
+      <option>Stranger contacted me</option>
+      <option>Someone shared a private photo</option>
+      <option>Threat or blackmail</option>
+      <option>Impersonation: a fake account using my name or photo</option>
+      <option>Something else that felt wrong</option>
+    </select>
+
+    <label class="field" for="evDate">Date it happened</label>
+    <input type="date" id="evDate">
+
+    <label class="field" for="evPlatform">App or platform</label>
+    <select id="evPlatform">
+      <option>Instagram</option><option>TikTok</option><option>Snapchat</option><option>YouTube</option><option>Discord</option><option>Roblox</option><option>WhatsApp</option><option>Text message</option><option>Other</option>
+    </select>
+
+    <label class="field" for="evLink">Link, username, or phone number involved</label>
+    <input type="text" id="evLink" placeholder="Example: the username, or paste the link to the post">
+
+    <label class="field" for="evWhat">What happened?</label>
+    <textarea id="evWhat" placeholder="Write what happened, step by step. Who sent it, what it said, who else saw it, and what you did next."></textarea>
+
+    <label class="field" for="evFile">Screenshot or photo (optional)</label>
+    <input type="file" id="evFile" accept="image/*">
+    <p style="color:var(--muted);font-size:.92rem">The image you pick is saved with the entry on this device only. Use Download below to keep a written copy of the kit with your files as a backup.</p>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="addEntry" type="button">Add to evidence kit</button>
+      <button class="btn btn-secondary" id="downloadKit" type="button">Download my evidence kit</button>
+    </div>
+    <p id="evMsg" role="status" style="font-weight:700"></p>
+    <div id="entries"></div>
+    <div id="emptyKit" class="tip">Your kit is empty right now, and that is a good place to start. If you ever need it, it is here, ready, and you will not have to think about what to save while you are upset.</div>
+  </div>
+
+  <div class="goldbox"><strong>About privacy:</strong> This page has no accounts and sends nothing to Real Voice or anywhere else. Your checkup ticks and your evidence entries are saved on this device only, in this browser, so they are still here when you close and reopen the page on the same phone. Download the kit as a backup and keep that file somewhere a parent controls, such as a family folder, and keep the original screenshots in the phone photos too. To remove everything, use Clear everything on this device in the score section below.</div>
+</section>
+
+<!-- 4 TAKEDOWN -->
+<section id="takedown">
+  <div class="sec-head"><div class="num">4</div><div><h2>Takedown steps</h2><p>Reporting works best in this order: save the evidence first (Part 3), report in the app, then use the outside help below if an image is involved. You do not have to do this alone, and you do not have to wait.</p></div></div>
+
+  <div class="goldbox">
+    <p class="kicker" style="margin:0">Know this: the 48 hour rule</p>
+    <p style="font-size:1.08rem;margin:6px 0 0"><strong>Under the federal TAKE IT DOWN Act, platforms must remove non-consensual intimate images within 48 hours of a verified request.</strong> That clock starts when the request is properly sent, which is why saving the link and sending the report the same day matters.</p>
+  </div>
+
+  <div class="grid two">
+    <div class="card" style="margin:0">
+      <h3>Take It Down: for under 18s</h3>
+      <p>Run by the National Center for Missing and Exploited Children (NCMEC). If a nude, partly nude, or sexual image of someone under 18 was taken or shared, or might be shared, this free service creates a digital fingerprint of the image without the image leaving the device, and participating platforms use it to find and remove copies.</p>
+      <p><a href="https://takeitdown.ncmec.org/" target="_blank" rel="noopener">takeitdown.ncmec.org</a></p>
+      <p style="color:var(--muted);font-size:.95rem">Use this first for any image of a minor. A parent can help, and the young person does not have to upload the image itself.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>StopNCII: for adults 18 and over</h3>
+      <p>For a parent, older sister, teacher, or any adult whose intimate image was shared or threatened. It works in a similar way, creating a fingerprint so participating platforms can block the image.</p>
+      <p><a href="https://stopncii.org/" target="_blank" rel="noopener">stopncii.org</a></p>
+      <p style="color:var(--muted);font-size:.95rem">If the image is of a minor, use Take It Down above, not StopNCII.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>More help, right away</h3>
+    <ul>
+      <li><strong>RAINN:</strong> free, confidential support, 24 hours a day. Call <a href="tel:18006564673">1-800-656-4673</a> or visit <a href="https://www.rainn.org/" target="_blank" rel="noopener">rainn.org</a>. For sexual harassment, abuse, or assault, online or in person.</li>
+      <li><strong>CyberTipline (NCMEC):</strong> report online exploitation of a child, including a stranger asking for images, at <a href="https://report.cybertip.org/" target="_blank" rel="noopener">report.cybertip.org</a> or call 1-800-843-5678.</li>
+      <li><strong>If anyone threatens to share an image unless she sends more or pays:</strong> that is blackmail and a crime. Stop replying, save everything, tell a parent, and report to the platform and the CyberTipline. Never pay and never send more.</li>
+      <li><strong>If she is in immediate danger:</strong> call 911 first.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin:18px 0 4px">How to report in each app</h3>
+  <p style="color:var(--muted)">Open the post, message, or profile that hurt her, then follow these taps. Wording can vary a little by phone, but the path is the same.</p>
+
+  <details><summary>Instagram: report a post, message, or account <span>›</span></summary><div class="inside"><ol><li>For a post or reel: tap <strong>⋯ (three dots)</strong> → <strong>Report</strong> → choose the reason that fits, such as Bullying or harassment, or Nudity or sexual activity.</li><li>For a message: press and hold the message → <strong>Report</strong>.</li><li>For an account: go to the profile → <strong>⋯</strong> → <strong>Report</strong>.</li><li>Then tap <strong>Block</strong> on the same account, after your screenshot is saved.</li></ol></div></details>
+
+  <details><summary>TikTok: report a video, comment, or account <span>›</span></summary><div class="inside"><ol><li>For a video: press and hold the video, or tap <strong>Share → Report</strong> → choose the reason.</li><li>For a comment: press and hold the comment → <strong>Report</strong>.</li><li>For an account: go to the profile → <strong>Share (arrow) → Report</strong>.</li><li>Then block the account from its profile.</li></ol></div></details>
+
+  <details><summary>Snapchat: report a Snap, story, or account <span>›</span></summary><div class="inside"><ol><li>Press and hold the Snap or story → tap <strong>Report Snap</strong>, or tap <strong>⋯ → Report</strong>.</li><li>For an account: open the chat or profile → <strong>⋯ → Report</strong> and choose the reason.</li><li>Remember: Snaps disappear, so your screenshot from Part 3 is especially important here. Note the date, time, and username in the kit.</li></ol></div></details>
+
+  <details><summary>YouTube: report a video or comment <span>›</span></summary><div class="inside"><ol><li>Under the video, tap <strong>⋯ (three dots) → Report</strong> → choose Harassment, Sexual content, or Child safety, as fits.</li><li>For a comment: tap <strong>⋯ next to the comment → Report</strong>.</li><li>For a channel: go to the channel → <strong>About → Report user</strong>.</li></ol></div></details>
+
+  <details><summary>Discord: report a message or user <span>›</span></summary><div class="inside"><ol><li>Press and hold (or right click) the message → <strong>Apps or Report Message</strong>, where shown, and also report to the server moderators.</li><li>Block the user: tap their profile → <strong>⋯ → Block</strong>.</li><li>For serious harm, including sexual content involving a minor, also use the CyberTipline above. Discord also accepts reports through its Trust and Safety form in the Help Center.</li></ol></div></details>
+
+  <details><summary>Roblox: report a player, chat, or experience <span>›</span></summary><div class="inside"><ol><li>In the experience: open the menu → <strong>Report</strong> tab → choose the player or chat and the reason → <strong>Submit</strong>.</li><li>On a profile: tap <strong>⋯ → Report Abuse</strong>.</li><li>Then block the player from their profile so they cannot contact her again.</li></ol></div></details>
+
+  <details><summary>WhatsApp: report a contact or group <span>›</span></summary><div class="inside"><ol><li>Open the chat → tap the name or number at the top → scroll down → <strong>Report</strong>. You can choose Report and Block together after saving your screenshot.</li><li>For a group: open the group → tap the group name → <strong>Report Group</strong>, and leave the group.</li></ol></div></details>
+</section>
+
+<!-- 5 SCRIPTS -->
+<section id="scripts">
+  <div class="sec-head"><div class="num">5</div><div><h2>Words to say</h2><p>The hardest moment is the telling. These are exact words you can borrow, word for word, until your own words come. The rule for both sides: no shame, no shouting, just love and the next step.</p></div></div>
+
+  <div class="tip"><strong>Parents, read this first:</strong> she is watching your face more than she is hearing your words. A calm face tells her it was safe to tell you. You can feel everything you feel later. In this moment, she needs: thank you for telling me, this is not your fault, and here is what we do next.</div>
+
+  <article class="script">
+    <div class="script-head"><h3>Someone made a fake image of me</h3><p style="color:var(--muted);margin:4px 0 0">A fake, edited, or AI made image, or a real private photo being shared.</p></div>
+    <div class="bubble she"><div class="who">She says</div><p>“Mom, Dad, I need to tell you something and I am scared. Someone made a fake picture of me and people are sharing it. I did not make it and I did not agree to it. I need your help to get it taken down. Please do not be angry with me. I came to you because I trust you.”</p></div>
+    <div class="bubble parent"><div class="who">Parent says back</div><p>“Thank you for telling me. I am so glad you told me. This is not your fault, not in any way. You are not in trouble for coming to me. I love you, and we are going to handle this together, step by step, starting right now.”</p></div>
+    <p class="nextstep"><b>Next step together:</b> save the screenshot and link in the Evidence Kit, report it in the app, then go to Take It Down the same day.</p>
+  </article>
+
+  <article class="script">
+    <div class="script-head"><h3>A stranger is messaging me</h3><p style="color:var(--muted);margin:4px 0 0">Someone she does not know, especially an older person, or anyone asking for photos or secrets.</p></div>
+    <div class="bubble she"><div class="who">She says</div><p>“Someone I do not know is messaging me and it does not feel right. They are asking me questions and I have not told you until now because I was worried you would take my phone. Can I show you the messages so we can decide together?”</p></div>
+    <div class="bubble parent"><div class="who">Parent says back</div><p>“Thank you for showing me. You did the right thing by telling me, and your instinct that it did not feel right was correct. That is wisdom. You are not in trouble. Let us save the messages together, then we will block and report.”</p></div>
+    <p class="nextstep"><b>Next step together:</b> screenshot the username and messages before blocking, add them to the Evidence Kit, then block and report. If the person asked for images, also report to the CyberTipline.</p>
+  </article>
+
+  <article class="script">
+    <div class="script-head"><h3>People are being cruel to me online</h3><p style="color:var(--muted);margin:4px 0 0">Harassing messages, a cruel group chat, comments, or being shut out on purpose.</p></div>
+    <div class="bubble she"><div class="who">She says</div><p>“Something is happening online with people at school and it is upsetting me every day. I need to show you. I do not need you to fix everyone. I need you to believe me and help me make a plan.”</p></div>
+    <div class="bubble parent"><div class="who">Parent says back</div><p>“I believe you, and I am sorry this is happening. Thank you for trusting me with it. You do not have to carry this alone. Let us look together, save what we need, and decide the next step: report, block, and talk to the school if we need to.”</p></div>
+    <p class="nextstep"><b>Next step together:</b> save the worst examples with dates in the Evidence Kit, report and block in the app, and keep a simple note of each new incident. A dated pattern is what a school or platform can act on.</p>
+  </article>
+
+  <article class="script">
+    <div class="script-head"><h3>I made a mistake and I am afraid</h3><p style="color:var(--muted);margin:4px 0 0">She sent something she regrets, trusted the wrong person, or broke a family rule.</p></div>
+    <div class="bubble she"><div class="who">She says</div><p>“I need to tell you something I did and I am ashamed. I would rather tell you myself than have you find out another way. Please hear me to the end, and then help me fix what can be fixed.”</p></div>
+    <div class="bubble parent"><div class="who">Parent says back</div><p>“Thank you for telling me the truth. That took courage, and I am proud of you for it. I love you, and that does not change. We will deal with what happened, honestly and together, and we will learn from it. You are more important to me than any mistake.”</p></div>
+    <p class="nextstep"><b>Next step together:</b> pause, breathe, and agree on the first fix before anything else: save the evidence, report or request removal, change passwords, and tighten the settings in Part 1.</p>
+  </article>
+
+  <div class="card">
+    <h3>A short prayer to close this part</h3>
+    <p style="font-family:'Newsreader',Georgia,serif;font-size:1.12rem">Lord, guard her heart and mine. Give her courage to tell the truth quickly, and give me grace to listen calmly and act wisely. Let our home be the safest place to bring a hard thing. Amen.</p>
+  </div>
+</section>
+
+<!-- 6 SCORE -->
+<section id="score">
+  <div class="sec-head"><div class="num">6</div><div><h2>Your safety score</h2><p>This score updates as you tick boxes above. It counts only the apps she uses, plus the information sweep. It is not a grade on her. It is a map of what is locked down and what is left to do together.</p></div></div>
+
+  <div class="card">
+    <div class="score-wrap">
+      <div class="ring" aria-label="Safety score">
+        <svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="82" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringFg" cx="95" cy="95" r="82" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515"/></svg>
+        <div class="pct"><div><b id="scorePct">0%</b><span>Locked down</span></div></div>
+      </div>
+      <div>
+        <h3 id="scoreHead">Start by choosing her apps in Part 1</h3>
+        <p id="scoreText" style="color:var(--muted)">Tap “I use this” on each app she uses, then tick each setting as you check it together. Your score and your still to fix list will appear here.</p>
+        <p><strong id="scoreCount"></strong></p>
+        <div id="allDone" class="done-note" style="display:none">Beautiful work. Everything you counted is locked down. Come back and do this checkup again in a few months, and any time she gets a new app or a new phone.</div>
+      </div>
+    </div>
+    <h3 style="margin-top:20px">Still to fix</h3>
+    <ul class="fixlist" id="fixList"><li>Nothing here yet. Choose her apps in Part 1 and your list will build itself.</li></ul>
+    <div class="btn-row">
+      <button class="btn btn-teal" id="downloadSummary" type="button">Download my still to fix list</button>
+      <a class="btn btn-secondary" href="#checkup">Back to the checkup</a>
+      <button class="btn btn-secondary" id="clearAll" type="button">Clear everything on this device</button>
+    </div>
+    <p id="clearMsg" role="status" style="font-weight:700"></p>
+  </div>
+
+  <div class="card">
+    <h3>Our family guardrails: say them together</h3>
+    <ul>
+      <li>We keep accounts private. Friends online are friends in real life.</li>
+      <li>We do not post our school, our town, our phone number, or where we will be.</li>
+      <li>We save first and tell quickly. Telling is never punished.</li>
+      <li>We never send an image we would not want saved forever, and we never ask anyone else to.</li>
+      <li>If it feels wrong, it is worth pausing. Pause, check, choose: that is the Real Voice way.</li>
+    </ul>
+    <p style="color:var(--muted)">Do this checkup again every few months. Apps move their settings, and she grows. Guarding her heart is not one talk. It is a habit you build together.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong>Digital Guardrails</strong> is part of <strong>Real Voice</strong>: Guard Your Heart, Proverbs 4:23.</p>
+  <p>This checkup is family guidance, not legal advice. If a child is in immediate danger, call 911. To report online exploitation of a child, use the NCMEC CyberTipline at report.cybertip.org or call 1-800-843-5678.</p>
+  <p>Settings paths are written for the current versions of each app. If a label looks slightly different on her phone, search the app settings for the same words, such as Privacy, Messages, or Location.</p>
+</footer>
+
+</div>
+
+<div class="sticky-score" aria-live="polite">
+  <div><strong id="stickyPct">0% locked down</strong><div style="font-size:.85rem;opacity:.9" id="stickySub">Choose her apps to begin</div></div>
+  <a href="#score">See score</a>
+</div>
+
+<script>
+(function(){
+  var useBoxes = Array.prototype.slice.call(document.querySelectorAll('.use-app'));
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.score-check'));
+  var ring = document.getElementById('ringFg');
+  var CIRC = 515;
+  var STATE_KEY = 'dg_checkup_v1';
+  var KIT_KEY = 'dg_evidence_v1';
+  function storeSet(key, val){
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch(e){ return false; }
+  }
+  function storeGet(key){
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch(e){ return null; }
+  }
+  function saveCheckup(){
+    var state = {
+      used: useBoxes.map(function(b){ return b.checked; }),
+      checked: checks.map(function(c){ return c.checked; })
+    };
+    storeSet(STATE_KEY, state);
+  }
+  function restoreCheckup(){
+    var state = storeGet(STATE_KEY);
+    if(!state) return;
+    if(state.used) useBoxes.forEach(function(b, i){ b.checked = !!state.used[i]; });
+    if(state.checked) checks.forEach(function(c, i){ c.checked = !!state.checked[i]; });
+  }
+
+  function applicableChecks(){
+    var used = {};
+    useBoxes.forEach(function(b){ if(b.checked) used[b.getAttribute('data-app-name')] = true; });
+    var anyUsed = Object.keys(used).length > 0;
+    return checks.filter(function(c){
+      if(c.classList.contains('sweep-check')) return true;
+      if(!anyUsed) return false;
+      return !!used[c.getAttribute('data-group')];
+    });
+  }
+
+  function updateScore(){
+    var app = applicableChecks();
+    var total = app.length;
+    var done = app.filter(function(c){ return c.checked; }).length;
+    var pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('stickyPct').textContent = pct + '% locked down';
+    ring.style.strokeDashoffset = String(CIRC - (CIRC * pct/100));
+    ring.style.stroke = pct >= 80 ? 'var(--teal)' : (pct >= 40 ? 'var(--gold)' : 'var(--rose)');
+
+    var head = document.getElementById('scoreHead');
+    var text = document.getElementById('scoreText');
+    var count = document.getElementById('scoreCount');
+    var stickySub = document.getElementById('stickySub');
+
+    if(total === 0){
+      head.textContent = 'Start by choosing her apps in Part 1';
+      text.textContent = 'Tap I use this on each app she uses, then tick each setting as you check it together.';
+      count.textContent = '';
+      stickySub.textContent = 'Choose her apps to begin';
+    } else {
+      count.textContent = done + ' of ' + total + ' checks done.';
+      stickySub.textContent = done + ' of ' + total + ' checks done';
+      if(pct === 100){
+        head.textContent = 'Fully locked down. Well done, both of you.';
+        text.textContent = 'You worked through every app she uses and the whole information sweep together. That is guarding her heart in practice.';
+      } else if(pct >= 80){
+        head.textContent = 'Almost there. A few fixes left.';
+        text.textContent = 'Most of her world online is locked down. Finish the short list below together and you are done for today.';
+      } else if(pct >= 40){
+        head.textContent = 'Good progress. Keep going together.';
+        text.textContent = 'You are well into the checkup. The list below shows exactly what is left, in the order it appears above.';
+      } else {
+        head.textContent = 'You have started. That is what matters.';
+        text.textContent = 'Every box you tick closes a door a stranger could have walked through. Keep working down the list below, one app at a time.';
+      }
+    }
+
+    var fix = document.getElementById('fixList');
+    var allDone = document.getElementById('allDone');
+    var remaining = app.filter(function(c){ return !c.checked; });
+    if(total && remaining.length === 0){
+      fix.innerHTML = '';
+      allDone.style.display = 'block';
+    } else {
+      allDone.style.display = 'none';
+      if(!remaining.length){
+        fix.innerHTML = '<li>Nothing here yet. Choose her apps in Part 1 and your list will build itself.</li>';
+      } else {
+        fix.innerHTML = remaining.map(function(c){ return '<li>' + c.getAttribute('data-label') + '</li>'; }).join('');
+      }
+    }
+    return {total: total, done: done, pct: pct, remaining: remaining};
+  }
+
+  useBoxes.forEach(function(b){ b.addEventListener('change', function(){ saveCheckup(); updateScore(); }); });
+  checks.forEach(function(c){ c.addEventListener('change', function(){ saveCheckup(); updateScore(); }); });
+
+  document.getElementById('downloadSummary').addEventListener('click', function(){
+    var s = updateScore();
+    var lines = [];
+    lines.push('Digital Guardrails: Our Still To Fix List');
+    lines.push('Guard Your Heart, Proverbs 4:23');
+    lines.push('');
+    lines.push('Score today: ' + s.pct + '% locked down (' + s.done + ' of ' + s.total + ' checks done)');
+    lines.push('');
+    if(s.remaining.length){
+      lines.push('Still to fix:');
+      s.remaining.forEach(function(c, i){ lines.push((i+1) + '. ' + c.getAttribute('data-label')); });
+    } else {
+      lines.push('Nothing left on our list. Everything counted is locked down.');
+    }
+    lines.push('');
+    lines.push('Our family guardrails: keep accounts private, post no school, town, or phone number, save first and tell quickly, and pause, check, choose.');
+    downloadText(lines.join('\n'), 'digital-guardrails-still-to-fix.txt');
+  });
+
+  function downloadText(text, filename){
+    var blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+  }
+
+  // Evidence kit: saved on this device only, in this browser
+  var entries = storeGet(KIT_KEY) || [];
+  function saveKit(){
+    if(!storeSet(KIT_KEY, entries)){
+      // The screenshot may be too large for browser storage. Save the written entries without the image data.
+      var slim = entries.map(function(en){ return {type:en.type, date:en.date, platform:en.platform, link:en.link, what:en.what, img:null}; });
+      storeSet(KIT_KEY, slim);
+    }
+  }
+  var entriesEl = document.getElementById('entries');
+  var emptyKit = document.getElementById('emptyKit');
+  var evMsg = document.getElementById('evMsg');
+  var dateInput = document.getElementById('evDate');
+  try { dateInput.value = new Date().toISOString().slice(0,10); } catch(e){}
+
+  function renderEntries(){
+    if(!entries.length){ entriesEl.innerHTML=''; emptyKit.style.display='block'; return; }
+    emptyKit.style.display='none';
+    entriesEl.innerHTML = entries.map(function(en, idx){
+      var img = en.img ? '<img src="' + en.img + '" alt="Screenshot saved with this evidence entry">' : '';
+      return '<div class="entry"><strong>' + escapeHtml(en.type) + '</strong> &nbsp;<small>' + escapeHtml(en.date || 'No date') + ' &nbsp;•&nbsp; ' + escapeHtml(en.platform) + '</small>'
+        + (en.link ? '<p style="margin:6px 0 0"><b>Link or username:</b> ' + escapeHtml(en.link) + '</p>' : '')
+        + '<p style="margin:6px 0 0">' + escapeHtml(en.what || '') + '</p>' + img
+        + '<div class="btn-row"><button class="btn btn-secondary" type="button" data-remove="' + idx + '">Remove this entry</button></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(entriesEl.querySelectorAll('[data-remove]'), function(btn){
+      btn.addEventListener('click', function(){
+        entries.splice(parseInt(btn.getAttribute('data-remove'),10),1);
+        saveKit();
+        renderEntries();
+      });
+    });
+  }
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.getElementById('addEntry').addEventListener('click', function(){
+    var what = document.getElementById('evWhat').value.trim();
+    var link = document.getElementById('evLink').value.trim();
+    if(!what && !link){
+      evMsg.textContent = 'Add a short note about what happened, or the link or username, then tap Add again.';
+      evMsg.style.color = 'var(--rose)';
+      return;
+    }
+    var fileInput = document.getElementById('evFile');
+    var base = {
+      type: document.getElementById('evType').value,
+      date: dateInput.value,
+      platform: document.getElementById('evPlatform').value,
+      link: link, what: what, img: null
+    };
+    var file = fileInput.files && fileInput.files[0];
+    if(file && file.type.indexOf('image/') === 0){
+      var reader = new FileReader();
+      reader.onload = function(){
+        base.img = reader.result;
+        entries.push(base); saveKit(); renderEntries();
+        evMsg.textContent = 'Added to your kit and saved on this device. Screenshot included. Download the kit below as a backup.';
+        evMsg.style.color = 'var(--teal)';
+      };
+      reader.readAsDataURL(file);
+    } else {
+      entries.push(base); saveKit(); renderEntries();
+      evMsg.textContent = 'Added to your kit and saved on this device. Download the kit below as a backup.';
+      evMsg.style.color = 'var(--teal)';
+    }
+    document.getElementById('evWhat').value='';
+    document.getElementById('evLink').value='';
+    fileInput.value='';
+  });
+
+  document.getElementById('downloadKit').addEventListener('click', function(){
+    if(!entries.length){
+      evMsg.textContent = 'Your kit is empty. Add at least one entry above, then download.';
+      evMsg.style.color = 'var(--rose)';
+      return;
+    }
+    var lines = [];
+    lines.push('Digital Guardrails: Evidence Kit');
+    lines.push('Guard Your Heart, Proverbs 4:23');
+    lines.push('Keep this file somewhere a parent controls. Keep the original screenshots in the phone photos too.');
+    lines.push('');
+    entries.forEach(function(en, i){
+      lines.push('Entry ' + (i+1) + ': ' + en.type);
+      lines.push('Date: ' + (en.date || 'Not recorded'));
+      lines.push('Platform: ' + en.platform);
+      if(en.link) lines.push('Link or username: ' + en.link);
+      lines.push('What happened: ' + (en.what || ''));
+      lines.push('Screenshot saved with entry in the app: ' + (en.img ? 'Yes, shown in the page. Keep the original photo file as well.' : 'No'));
+      lines.push('');
+    });
+    lines.push('Next steps: report in the app, then for an image of someone under 18 go to takeitdown.ncmec.org the same day. Under the TAKE IT DOWN Act, platforms must remove non-consensual intimate images within 48 hours of a verified request.');
+    downloadText(lines.join('\n'), 'digital-guardrails-evidence-kit.txt');
+    evMsg.textContent = 'Your evidence kit file has downloaded. Keep it with the original screenshots.';
+    evMsg.style.color = 'var(--teal)';
+  });
+
+  document.getElementById('clearAll').addEventListener('click', function(){
+    try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(KIT_KEY); } catch(e){}
+    useBoxes.forEach(function(b){ b.checked = false; });
+    checks.forEach(function(c){ c.checked = false; });
+    entries = [];
+    renderEntries();
+    updateScore();
+    document.getElementById('clearMsg').textContent = 'Cleared. Your ticks and evidence entries have been removed from this device.';
+    document.getElementById('clearMsg').style.color = 'var(--teal)';
+  });
+
+  restoreCheckup();
+  updateScore();
+  renderEntries();
+})();
+</script>
+</body>
+</html>
